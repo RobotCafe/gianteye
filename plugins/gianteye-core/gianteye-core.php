@@ -54,7 +54,7 @@ add_action( 'init', function () {
 		'menu_icon'     => 'dashicons-art',
 		'menu_position' => 5,
 		'has_archive'   => 'portfolio-collections',
-		'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
+		'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes', 'custom-fields' ),
 		'taxonomies'    => array( 'collection' ),
 		'rewrite'       => array( 'slug' => 'portfolio-collections/%collection%', 'with_front' => false ),
 	) );

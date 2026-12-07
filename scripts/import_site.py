@@ -119,7 +119,8 @@ def upload_one(wix_id, local, title, alt, have):
         ctype = mimetypes.guess_type(fname)[0] or "application/octet-stream"
         with open(local, "rb") as fh:
             data = fh.read()
-        m = wp.request("POST", "/wp/v2/media", raw=data, timeout=600, headers={
+        # No automatic retry: a retried upload can land twice. Re-running the phase is safe instead.
+        m = wp.request("POST", "/wp/v2/media", raw=data, timeout=600, retries=1, headers={
             "Content-Type": ctype, "Content-Disposition": 'attachment; filename="{}"'.format(fname)})
     upd = {"title": title, "meta": {"ge_wix_id": wix_id}}
     if alt is not None:
