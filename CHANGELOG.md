@@ -119,6 +119,11 @@ turned into a skill. Newest entries at the bottom of each day. No passwords or t
 - Lesson for the skill: after a nameserver change, also remove the domain's DNS zone and
   forwarding at the old provider, and test with the local resolver, not only 8.8.8.8.
 
+### 11. Plugins trimmed
+- Turned off (not deleted) Hostinger AI, Hostinger Hub (onboarding) and Hostinger Reach
+  through REST: `POST /wp/v2/plugins/<plugin> {"status": "inactive"}`.
+- Kept: GIANT EYE Core, Hostinger Tools, LiteSpeed Cache. Site checked: home page 200.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.
