@@ -2,7 +2,7 @@
 Theme Name: GIANT EYE
 Description: Portfolio theme for gianteye.ca. Black, minimal, image-first. Needs the GIANT EYE Core plugin for artworks and collections.
 Author: Nicolas de Cosson
-Version: 1.1.1
+Version: 1.2.1
 Requires at least: 6.4
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -14,8 +14,12 @@ Text Domain: gianteye
 	--fg: #fff;
 	--muted: #b5b5b5;
 	--line: #2a2a2a;
-	--serif: "Playfair Display", Georgia, "Times New Roman", serif;
 	--sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+	--head: var(--sans);
+	--radius: 14px;
+	--violet: 262;          /* hue of the header and the glow */
+	--scroll: 0;            /* 0 at the top of the page, 1 at the bottom (set by site.js) */
+	--top: 0;               /* 0 at the top, 1 after the first 240px of scrolling (set by site.js) */
 	--wrap: 1080px;
 	--narrow: 820px;
 }
@@ -35,7 +39,7 @@ img, iframe, video { max-width: 100%; }
 img { height: auto; display: block; }
 a { color: inherit; }
 a:hover { opacity: .75; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.2; margin: 0 0 .6em; }
+h1, h2, h3, h4 { font-family: var(--head); font-weight: 500; letter-spacing: -.01em; line-height: 1.2; margin: 0 0 .6em; }
 h1 { font-size: clamp(32px, 4vw, 44px); }
 h2 { font-size: 28px; }
 p { margin: 0 0 1.1em; }
@@ -51,14 +55,28 @@ p { margin: 0 0 1.1em; }
 /* Header ---------------------------------------------------------------- */
 .site-header {
 	position: sticky; top: 0; z-index: 50;
-	background: rgba(0, 0, 0, .92);
-	border-bottom: 1px solid var(--line);
+	--h: calc(var(--violet) - var(--scroll) * 38);  /* violet drifts toward blue down the page */
+	background: linear-gradient(90deg,
+		hsl(var(--h) 72% 46% / .96) 0%,
+		hsl(var(--h) 72% 40% / calc(.55 + var(--top) * .2)) 38%,
+		hsl(var(--h) 72% 30% / 0) 100%);
+	-webkit-backdrop-filter: blur(12px) saturate(1.2);
+	backdrop-filter: blur(12px) saturate(1.2);
 }
+/* a line of light along the bottom that traces how far down the page you are */
+.site-header::after {
+	content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+	background: linear-gradient(90deg, hsl(var(--h) 90% 75%), hsl(calc(var(--h) - 80) 90% 70% / .2));
+	transform-origin: left; transform: scaleX(var(--scroll));
+}
+.site-header .bar { transition: min-height .35s ease; }
+.site-header.is-scrolled .bar { min-height: 52px; }
+.main-nav a, .site-title { text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
 .admin-bar .site-header { top: 32px; } /* sit below the WordPress toolbar when logged in */
 @media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
 @media (max-width: 600px) { .admin-bar .site-header { top: 0; } } /* toolbar scrolls away on phones */
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
-.site-title { font-family: var(--serif); font-size: 22px; letter-spacing: .08em; text-decoration: none; white-space: nowrap; }
+.site-title { font-family: var(--head); font-weight: 700; font-size: 20px; letter-spacing: .16em; text-decoration: none; white-space: nowrap; }
 .nav-toggle { display: none; background: none; border: 0; color: var(--fg); font: inherit; cursor: pointer; padding: 8px; }
 .main-nav ul { list-style: none; margin: 0; padding: 0; }
 .main-nav > ul { display: flex; gap: 28px; }
@@ -67,14 +85,15 @@ p { margin: 0 0 1.1em; }
 .main-nav .current-menu-item > a, .main-nav .current-menu-ancestor > a { border-bottom: 1px solid var(--fg); }
 .main-nav .sub-menu {
 	display: none; position: absolute; top: 100%; left: -16px; min-width: 230px;
-	background: #000; border: 1px solid var(--line); padding: 10px 0;
+	background: rgba(8, 6, 16, .94); border: 1px solid var(--line); border-radius: 10px; padding: 10px 0;
+	-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .main-nav .sub-menu a { display: block; padding: 7px 16px; }
 .main-nav li:hover > .sub-menu, .main-nav li:focus-within > .sub-menu { display: block; }
 
 @media (max-width: 760px) {
 	.nav-toggle { display: block; }
-	.main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #000; border-bottom: 1px solid var(--line); padding: 12px 24px 20px; }
+	.main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: rgba(8, 6, 16, .96); border-bottom: 1px solid var(--line); padding: 12px 24px 20px; }
 	.site-header.open .main-nav { display: block; }
 	.main-nav > ul { flex-direction: column; gap: 4px; }
 	.main-nav a { display: block; padding: 8px 0; font-size: 16px; }
@@ -94,13 +113,13 @@ p { margin: 0 0 1.1em; }
 	display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 64px;
 	max-width: 980px; margin: 80px auto 0; padding: 0 24px;
 }
-.collection-card { position: relative; display: block; text-decoration: none; aspect-ratio: 1 / 1; overflow: hidden; }
+.collection-card { position: relative; display: block; text-decoration: none; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius); isolation: isolate; }
 .collection-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .collection-card:hover { opacity: 1; }
 .collection-card:hover img { transform: scale(1.03); }
 .collection-card span {
 	position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
-	font-family: var(--serif); font-size: 20px; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); padding: 16px;
+	font-family: var(--head); font-weight: 500; font-size: 20px; letter-spacing: .02em; text-shadow: 0 1px 10px rgba(0, 0, 0, .85); padding: 16px;
 }
 
 /* Collection page --------------------------------------------------------- */
@@ -112,12 +131,12 @@ p { margin: 0 0 1.1em; }
 	display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
 	max-width: 900px; margin: 40px auto 0; padding: 0 24px;
 }
-.artwork-card { position: relative; display: block; text-decoration: none; aspect-ratio: 1 / 1; overflow: hidden; background: #0b0b0b; }
+.artwork-card { position: relative; display: block; text-decoration: none; aspect-ratio: 1 / 1; overflow: hidden; background: #0b0b0b; border-radius: var(--radius); isolation: isolate; }
 .artwork-card img { width: 100%; height: 100%; object-fit: cover; }
 .artwork-card .label {
 	position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px;
 	background: linear-gradient(transparent 55%, rgba(0, 0, 0, .75));
-	font-family: var(--serif); font-size: 18px; opacity: 0; transition: opacity .3s;
+	font-family: var(--head); font-weight: 500; font-size: 17px; opacity: 0; transition: opacity .3s;
 }
 .artwork-card:hover { opacity: 1; }
 .artwork-card:hover .label, .artwork-card:focus .label { opacity: 1; }
@@ -152,7 +171,7 @@ p { margin: 0 0 1.1em; }
 .post-card { display: grid; grid-template-columns: 280px 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .post-card:hover { opacity: 1; }
 .post-card:hover h2 { text-decoration: underline; }
-.post-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.post-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .post-card .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
 .post-card p { font-size: 14px; color: #ddd; }
 @media (max-width: 760px) { .post-card { grid-template-columns: 1fr; gap: 16px; } }
@@ -239,4 +258,29 @@ p { margin: 0 0 1.1em; }
 	.page-slug-about .entry-content > * { grid-column: 1; }
 	.page-slug-about .entry-content > figure { grid-column: 2; grid-row: 1 / span 30; margin: 0; position: sticky; top: 96px; }
 	.page-slug-about .entry-content > figure img { width: 100%; height: auto; }
+}
+
+/* Light from within: faint glows in the iris colours drift and breathe behind the page,
+   and a softer one trails the mouse. Kept to a few percent so it reads as atmosphere. */
+body::before, body::after { content: ""; position: fixed; pointer-events: none; z-index: -1; }
+body::before {
+	inset: -25%;
+	background:
+		radial-gradient(38% 32% at 22% 78%, hsl(var(--violet) 80% 55% / .10), transparent 70%),
+		radial-gradient(30% 26% at 80% 30%, hsl(185 80% 50% / .06), transparent 70%),
+		radial-gradient(22% 20% at 55% 55%, hsl(45 90% 55% / .03), transparent 70%);
+	animation: ge-glow 48s ease-in-out infinite alternate;
+}
+body::after {
+	inset: 0;
+	background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -40%), hsl(var(--violet) 90% 70% / .05), transparent 70%);
+}
+@keyframes ge-glow {
+	0%   { transform: translate3d(0, 0, 0) scale(1); opacity: .8; }
+	50%  { transform: translate3d(4%, -3%, 0) scale(1.08); opacity: 1; }
+	100% { transform: translate3d(-3%, 2%, 0) scale(1.02); opacity: .85; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body::before { animation: none; }
+	.site-header .bar { transition: none; }
 }

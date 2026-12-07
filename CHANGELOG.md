@@ -124,6 +124,28 @@ turned into a skill. Newest entries at the bottom of each day. No passwords or t
   through REST: `POST /wp/v2/plugins/<plugin> {"status": "inactive"}`.
 - Kept: GIANT EYE Core, Hostinger Tools, LiteSpeed Cache. Site checked: home page 200.
 
+### 12. Theme 1.2: header, glow, jelly cursor, rounded tiles, sans-serif headings
+Requested by Nicolas after seeing 1.1.
+- Font: Playfair Display (serif) removed; headings, logo and tile titles use Space Grotesk
+  (the body font). Reason: serifs were hard to read.
+- Header: violet gradient, solid on the left and fading to transparent on the right, over a
+  12 px backdrop blur. On scroll: header tightens (64 to 52 px) after 80 px, the violet hue drifts
+  toward blue with page progress, and a 1 px line of light along its bottom grows with
+  page progress. Driven by CSS variables `--scroll` and `--top` set in `site.js` (one rAF per
+  scroll event).
+- Light from within: `body::before` holds three faint radial glows (violet 10 %, teal 6 %,
+  amber 3 %) that drift and breathe over 48 s; `body::after` is a 5 % violet glow that trails the
+  mouse very slowly (`--mx`, `--my`). Animation off for reduced motion.
+- Cursor wobble: springs (value + velocity) on size and on a stretch along the direction of
+  travel, so the dot squashes as it moves and settles with a small bounce. First version
+  stretched to 1.6x on fast moves; toned down to about 1.3x at most.
+- Rounded corners (14 px) on all images that open another page: collection tiles, artwork
+  tiles, blog list images. Sub-menu rounded too.
+- `tools/check_live.mjs [ip]`: screenshots (home top/scrolled, cursor moving, collection,
+  phone) into `reference/check/` (not in git), and logs JS errors.
+- Note: many artwork images have black backgrounds, so on dark tiles the rounded corner and
+  tile edge barely show, and against the glow a faint square can show around round images.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.

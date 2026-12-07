@@ -9,3 +9,4 @@ crawl_log.txt
 content/wp_media_map.json
 __pycache__/
 import_*_log.txt
+reference/check/

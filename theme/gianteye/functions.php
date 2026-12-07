@@ -22,7 +22,7 @@ $GLOBALS['content_width'] = 820;
 
 add_action( 'wp_enqueue_scripts', function () {
 	$v = wp_get_theme()->get( 'Version' );
-	wp_enqueue_style( 'gianteye-fonts', 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;700&display=swap', array(), null );
+	wp_enqueue_style( 'gianteye-fonts', 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap', array(), null );
 	wp_enqueue_style( 'gianteye', get_stylesheet_uri(), array( 'gianteye-fonts' ), $v );
 	wp_enqueue_script( 'gianteye', get_template_directory_uri() . '/assets/site.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 } );

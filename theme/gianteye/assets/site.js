@@ -96,13 +96,30 @@
 	var HOT = 'a, button, [role="button"], input[type="submit"], label, summary, .lb';
 	var MAGNETIC = '.main-nav > ul > li > a, .site-title, .collection-card, .artwork-card, .ge-contact button, .back-link, .to-top, .artwork-nav a';
 	var x = -100, y = -100, cx = -100, cy = -100, size = 14, target = 14, shown = false;
+	// Jelly: springs (value + velocity) so the dot overshoots a little and settles with a wobble.
+	var sizeV = 0, stretch = 0, stretchV = 0, angle = 0;
+	var root = document.documentElement, gx = 50, gy = -40; // trailing glow, in % of the window
 
 	function loop() {
-		cx += (x - cx) * 0.22;
-		cy += (y - cy) * 0.22;
-		size += (target - size) * 0.18;
-		dot.style.transform = 'translate3d(' + (cx - size / 2) + 'px,' + (cy - size / 2) + 'px,0)';
-		dot.style.width = dot.style.height = size + 'px';
+		var dx = x - cx, dy = y - cy;
+		cx += dx * 0.22;
+		cy += dy * 0.22;
+		// size: springy grow and shrink
+		sizeV = (sizeV + (target - size) * 0.16) * 0.72;
+		size += sizeV;
+		// stretch along the direction of travel, springing back to round when the mouse stops
+		var speed = Math.sqrt(dx * dx + dy * dy);
+		if (speed > 0.5) angle = Math.atan2(dy, dx) * 180 / Math.PI;
+		stretchV = (stretchV + (Math.min(speed / 220, 0.25) - stretch) * 0.2) * 0.78;
+		stretch += stretchV;
+		var s = Math.max(size, 2);
+		dot.style.width = dot.style.height = s + 'px';
+		dot.style.transform = 'translate3d(' + (cx - s / 2) + 'px,' + (cy - s / 2) + 'px,0) rotate(' + angle + 'deg) scale(' + (1 + stretch) + ',' + (1 - stretch * 0.6) + ')';
+		// the background light follows slowly, far behind the cursor
+		gx += (x / window.innerWidth * 100 - gx) * 0.03;
+		gy += (y / window.innerHeight * 100 - gy) * 0.03;
+		root.style.setProperty('--mx', gx.toFixed(2) + '%');
+		root.style.setProperty('--my', gy.toFixed(2) + '%');
 		requestAnimationFrame(loop);
 	}
 	requestAnimationFrame(loop);
@@ -150,4 +167,25 @@
 		});
 	}, { rootMargin: '0px 0px -8% 0px' });
 	els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+})();
+
+/* Scroll: the header tightens after the first screenful, its violet drifts toward blue, and
+   a line of light along its bottom edge traces how far down the page you are. */
+(function () {
+	'use strict';
+	var root = document.documentElement;
+	var header = document.querySelector('.site-header');
+	var queued = false;
+	function update() {
+		queued = false;
+		var y = window.scrollY || 0;
+		var max = Math.max(1, root.scrollHeight - window.innerHeight);
+		root.style.setProperty('--scroll', Math.min(1, y / max).toFixed(4));
+		root.style.setProperty('--top', Math.min(1, y / 240).toFixed(3));
+		if (header) header.classList.toggle('is-scrolled', y > 80);
+	}
+	function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+	window.addEventListener('scroll', onScroll, { passive: true });
+	window.addEventListener('resize', onScroll);
+	update();
 })();
