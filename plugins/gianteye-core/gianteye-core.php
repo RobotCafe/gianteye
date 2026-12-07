@@ -105,6 +105,7 @@ add_action( 'init', function () {
 		register_post_meta( 'artwork', $k, array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'auth_callback' => $auth ) );
 	}
 	register_post_meta( 'post', 'ge_wix_slug', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'auth_callback' => $auth ) );
+	register_post_meta( 'page', 'ge_hero_video', array( 'type' => 'integer', 'single' => true, 'show_in_rest' => true, 'auth_callback' => $auth ) );
 	register_post_meta( 'page', 'ge_wix_slug', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'auth_callback' => $auth ) );
 	// Original Wix media ID on each upload, so the importer can match images.
 	register_post_meta( 'attachment', 'ge_wix_id', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'auth_callback' => $auth ) );

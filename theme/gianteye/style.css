@@ -85,7 +85,7 @@ p { margin: 0 0 1.1em; }
 .to-top { text-decoration: none; font-size: 22px; line-height: 1; }
 
 /* Home ------------------------------------------------------------------ */
-.hero img { width: 100%; max-height: 92vh; object-fit: cover; }
+.hero img, .hero video { width: 100%; max-height: 92vh; object-fit: cover; display: block; }
 .hero-title { text-align: center; padding: 80px 24px 40px; }
 .collections-grid {
 	display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 64px;
@@ -157,6 +157,16 @@ p { margin: 0 0 1.1em; }
 .single-post-head { padding-top: 64px; }
 .single-post-head .meta { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
 .pagination { display: flex; justify-content: space-between; margin: 48px 0; }
+
+.entry-content .ge-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 32px 0; }
+.entry-content .ge-gallery figure { margin: 0; }
+.entry-content .ge-gallery img { margin: 0; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 760px) { .entry-content .ge-gallery { grid-template-columns: 1fr 1fr; } }
+.entry-content table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 24px 0; }
+.entry-content th, .entry-content td { border: 1px solid #333; padding: 8px 10px; text-align: left; vertical-align: top; }
+.entry-content pre { background: #0d0d0d; border: 1px solid #333; padding: 14px; overflow-x: auto; font-size: 13px; }
+.entry-content h2 { margin-top: 1.6em; }
+.entry-content h3 { font-size: 19px; margin-top: 1.4em; }
 
 /* Contact form ------------------------------------------------------------ */
 .ge-contact { max-width: 520px; }

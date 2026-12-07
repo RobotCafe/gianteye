@@ -4,12 +4,24 @@
  */
 get_header();
 
-$hero = 0;
+$hero  = 0;
+$video = '';
 if ( 'page' === get_option( 'show_on_front' ) ) {
-	$hero = (int) get_post_thumbnail_id( (int) get_option( 'page_on_front' ) );
+	$front = (int) get_option( 'page_on_front' );
+	$hero  = (int) get_post_thumbnail_id( $front );
+	// Optional looping hero video: Home page custom field ge_hero_video = media library ID of an .mp4.
+	$vid   = (int) get_post_meta( $front, 'ge_hero_video', true );
+	$video = $vid ? wp_get_attachment_url( $vid ) : '';
 }
 ?>
-<?php if ( $hero ) : ?>
+<?php if ( $video ) : ?>
+	<div class="hero">
+		<video autoplay muted loop playsinline preload="auto" <?php echo $hero ? 'poster="' . esc_url( wp_get_attachment_image_url( $hero, 'full' ) ) . '"' : ''; ?> aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+			<source src="<?php echo esc_url( $video ); ?>" type="video/mp4">
+		</video>
+	</div>
+	<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
+<?php elseif ( $hero ) : ?>
 	<div class="hero">
 		<?php echo wp_get_attachment_image( $hero, 'full', false, array( 'alt' => get_bloginfo( 'name' ), 'fetchpriority' => 'high', 'sizes' => '100vw' ) ); ?>
 	</div>
