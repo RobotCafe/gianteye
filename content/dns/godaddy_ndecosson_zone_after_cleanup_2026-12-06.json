@@ -1,0 +1,109 @@
+[
+ {
+  "data": "15.197.225.128",
+  "name": "@",
+  "ttl": 3600,
+  "type": "A"
+ },
+ {
+  "data": "3.33.251.168",
+  "name": "@",
+  "ttl": 3600,
+  "type": "A"
+ },
+ {
+  "data": "ns67.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "ns68.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "autodiscover.outlook.com",
+  "name": "autodiscover",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "email.secureserver.net",
+  "name": "email",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "webdir.online.lync.com",
+  "name": "lyncdiscover",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "clientconfig.microsoftonline-p.net",
+  "name": "msoid",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "sipdir.online.lync.com",
+  "name": "sip",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "@",
+  "name": "www",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "_domainconnect.gd.domaincontrol.com",
+  "name": "_domainconnect",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "ndecosson-ca.mail.protection.outlook.com",
+  "name": "@",
+  "priority": 0,
+  "ttl": 3600,
+  "type": "MX"
+ },
+ {
+  "data": "v=spf1 -all",
+  "name": "@",
+  "ttl": 3600,
+  "type": "TXT"
+ },
+ {
+  "data": "v=DMARC1; p=reject;",
+  "name": "_dmarc",
+  "ttl": 3600,
+  "type": "TXT"
+ },
+ {
+  "data": "sipdir.online.lync.com",
+  "name": "@",
+  "port": 443,
+  "priority": 100,
+  "protocol": "_tls",
+  "service": "_sip",
+  "ttl": 3600,
+  "type": "SRV",
+  "weight": 1
+ },
+ {
+  "data": "sipfed.online.lync.com",
+  "name": "@",
+  "port": 5061,
+  "priority": 100,
+  "protocol": "_tcp",
+  "service": "_sipfederationtls",
+  "ttl": 3600,
+  "type": "SRV",
+  "weight": 1
+ }
+]

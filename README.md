@@ -23,6 +23,8 @@ plugin, the import scripts and the exported Wix content. It does not hold the or
 | `content/site.json` | What visitors saw on every Wix page (text, images in order, links, embeds). |
 | `reference/screenshots/` | The old Wix site. `reference/new/` is the new site. |
 | `redirects.csv` | Old Wix URL to new path. Almost all are identical, so no redirects are needed. |
+| `scripts/godaddy.py` | Read-only GoDaddy API helper (token in `.env`); `godaddy_fix_*.py`/`godaddy_clean_*.py` are the one-off DNS changes, with backups in `content/dns/`. |
+| `tools/check_live.mjs`, `tools/check_mobile.mjs` | Browser checks of the live site on desktop and phone (screenshots to `reference/check/`). |
 | `files/` | The CV PDFs (the two Wix videos are kept locally, not in git). |
 | `gianteye-handoff/HANDOFF.md` | The original migration plan. |
 
@@ -57,6 +59,11 @@ Edit the files here, then upload only the changed files to `wp-content/themes/gi
 `wp-content/plugins/gianteye-core/` of **gianteye.ca**, either in hPanel's File Manager or with
 `scripts/hostinger_upload.py` (it needs a fresh upload URL from Hostinger, which fixes the target site).
 slowocean.ca is on the same Hostinger account: always check the target domain before uploading.
+
+## Status
+Live at https://gianteye.ca since 2026-12-07. Open items are listed at the end of `CHANGELOG.md`.
+If a computer still lands on GoDaddy's `/lander` page, its DNS has the old route cached:
+see CHANGELOG entries 9, 10 and 16-18.
 
 ## Upkeep
 

@@ -274,6 +274,39 @@ with `scripts/godaddy_fix_gianteye.py` (`PUT /v1/domains/{domain}/records/{type}
   zone deleted, or make its records match the new host. Check the other domains on the account
   first: some (email, forwards) rely on GoDaddy DNS on purpose.
 
+### 19. ndecosson.ca cleaned up (forward still to change)
+Nicolas: ndecosson.ca should forward to gianteye.ca; no Microsoft email, no Tumblr.
+- Found: ndecosson.ca forwards (GoDaddy forwarding, 301) to ndecosson.wixsite.com/gianteye, the old
+  Wix site, which disappears when Wix is cancelled.
+- `scripts/godaddy_clean_ndecosson.py` (ndecosson.ca only; backup in `content/dns/`):
+  - deleted Tumblr (`tumblr` A), GoDaddy mail leftovers (calendar, fax, files, ftp, imap, mail,
+    mobilemail, pop, smtp)
+  - `www` -> `@`, so www follows the same forward (was domains.tumblr.com)
+  - `TXT @` -> `v=spf1 -all` and `_dmarc` -> `v=DMARC1; p=reject;`: says no mail comes from this
+    domain, so nobody can send mail pretending to be it. Replaced the Microsoft tenant TXT.
+  - GoDaddy refused (409 CONFLICTING_STATUS) to delete the Microsoft 365 records (MX, autodiscover,
+    email, lyncdiscover, msoid, sip, SRV): they are locked while a Microsoft 365 product is
+    attached to the domain in the GoDaddy account.
+- GoDaddy's forwarding API is v2 only (`/v2/customers/{customerId}/domains/forwards/{fqdn}`) and
+  needs the account's customer id, which the token cannot look up (`/v2/customers/me` 404,
+  `/v1/shoppers/me` 401). The v3 API has no forwarding. So the forward target is changed by
+  Nicolas in GoDaddy's dashboard.
+- For Nicolas: (1) GoDaddy > ndecosson.ca > Forwarding: change to `https://gianteye.ca`,
+  Permanent (301), "forward only". (2) GoDaddy > Email & Office: remove or cancel the Microsoft
+  365 product on ndecosson.ca (check whether it is billed); after that the locked records can be
+  deleted.
+
+## Open items (gianteye.ca)
+- Regenerate the WordPress application password (old one went over HTTP and to GoDaddy's parking page).
+- Test the admin flow: add and delete a test post and a test artwork.
+- Recheck in a few weeks that the two Hostinger addresses in GoDaddy's leftover gianteye.ca zone
+  still serve the site; or have GoDaddy support delete that zone.
+- ndecosson.ca: forward target and Microsoft 365 product (see 19).
+- starlightstriders.ca: parked; needs a destination.
+- Delete the GoDaddy token `gianteye_dns` once the DNS work (incl. robotcafe.ca) is done.
+- Keep Wix until at least 2026-12-21; cancel only on Nicolas's say-so.
+- Optional: turn on Hostinger server cache; Glow brightness is at 300 % (Nicolas's choice).
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.
