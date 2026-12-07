@@ -106,6 +106,19 @@ turned into a skill. Newest entries at the bottom of each day. No passwords or t
 - Lesson for the skill: during any DNS change, check what *this* computer resolves before
   sending credentials, and pin the address if it disagrees with the authoritative DNS.
 
+### 10. Why the site keeps flipping back to GoDaddy ("/lander")
+- The .ca registry, Google, Cloudflare, Quad9 and OpenDNS all point to Hostinger.
+- The home router (192.168.1.1, with the ISP behind it) still believes the nameservers are
+  GoDaddy's ns49/ns50.domaincontrol.com. GoDaddy still hosts the old zone, which answers with
+  its parking addresses (3.33.130.190, 15.197.148.33) and re-announces its own nameservers
+  (TTL 1 h). Resolvers that refresh nameservers from the old zone itself keep going back to
+  GoDaddy: a "ghost" delegation. It flips as their caches expire and refill.
+- Fix: delete or empty the old zone at GoDaddy (and any domain forwarding), then wait about a
+  day. Restarting the router or using 1.1.1.1 fixes it for one home only.
+  Transferring the domain does not fix this any faster.
+- Lesson for the skill: after a nameserver change, also remove the domain's DNS zone and
+  forwarding at the old provider, and test with the local resolver, not only 8.8.8.8.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.
