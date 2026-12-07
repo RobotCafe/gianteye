@@ -1,0 +1,32 @@
+[
+ {
+  "data": "Parked",
+  "name": "@",
+  "ttl": 600,
+  "type": "A"
+ },
+ {
+  "data": "ns49.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "ns50.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "pointing.wixdns.net",
+  "name": "www",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "_domainconnect.gd.domaincontrol.com",
+  "name": "_domainconnect",
+  "ttl": 3600,
+  "type": "CNAME"
+ }
+]

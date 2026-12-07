@@ -225,6 +225,29 @@ Requested by Nicolas: the cursor, wobble and glow effects don't show on a phone 
 - Lesson for the skill: when a site "comes and goes", sample the local resolver repeatedly
   before blaming the site; a browser cache can make a broken DNS look intermittent.
 
+### 17. GoDaddy API: the leftover zone found
+- Nicolas created a GoDaddy personal access token "gianteye_dns" (stored only in the gitignored
+  `.env` as `GODADDY_TOKEN`; to be deleted in GoDaddy afterwards). It was pasted in chat: in future,
+  put tokens straight into `.env`.
+- GoDaddy v1 endpoints accept the token as `Authorization: Bearer <token>` with `Accept: application/json`.
+  `GET /v1/domains/gianteye.ca` and `GET /v1/domains/gianteye.ca/records` both worked.
+- `scripts/godaddy.py`: GET-only helper. It hides contact details and the transfer code
+  (`authCode`): the first call printed them before this was added. The domain is locked, but
+  regenerating the transfer code is advised.
+- Git Bash turns `/v1/...` arguments into Windows paths: run with `MSYS_NO_PATHCONV=1`.
+- Registry: nameservers are Hostinger's (aurora/nebula.dns-parking.com), status ACTIVE, locked,
+  auto-renew, expires 2029-05-01.
+- GoDaddy still hosts the old zone, which is what stuck resolvers (like the ISP's) keep asking:
+  - `@` A = "Parked" (the `/lander` page)
+  - `@` NS = ns49/ns50.domaincontrol.com (keeps sending resolvers back to GoDaddy)
+  - `www` CNAME = pointing.wixdns.net (the old Wix site)
+  - `_domainconnect` CNAME (GoDaddy helper)
+  Backup: `content/dns/godaddy_gianteye_zone_backup_2026-12-06.json`.
+- Hostinger's DNS rotates its CDN addresses every 30 s (TTL 30), so copying addresses into
+  GoDaddy is only a stopgap; pointing the leftover zone's NS at Hostinger is the real fix.
+- Proposed change (waiting for Nicolas's yes, gianteye.ca only): leftover zone NS -> Hostinger's
+  nameservers; `@` A -> two current Hostinger addresses as a stopgap; `www` -> gianteye.ca.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.
