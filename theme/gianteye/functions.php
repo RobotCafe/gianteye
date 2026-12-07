@@ -146,3 +146,17 @@ add_action( 'wp_head', function () {
 		echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
 	}
 }, 5 );
+
+// "js" class as early as possible, so scroll-reveal styles only apply when scripts run.
+add_action( 'wp_head', function () {
+	echo "<script>document.documentElement.classList.add('js');</script>
+";
+}, 1 );
+
+// page-slug-<slug> body class, for page-specific layout (About).
+add_filter( 'body_class', function ( $classes ) {
+	if ( is_page() ) {
+		$classes[] = 'page-slug-' . sanitize_html_class( get_post_field( 'post_name', get_queried_object_id() ) );
+	}
+	return $classes;
+} );

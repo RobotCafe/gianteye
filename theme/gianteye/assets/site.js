@@ -78,3 +78,76 @@
 		ov.querySelector('.lb-close').focus();
 	}
 })();
+
+/* Custom cursor: an inverting dot that grows over links, plus a small magnetic
+   pull on menu items, buttons and tiles. Mouse only; off for reduced motion. */
+(function () {
+	'use strict';
+	var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+	var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!fine || calm) return;
+
+	var dot = document.createElement('div');
+	dot.className = 'ge-cursor';
+	dot.setAttribute('aria-hidden', 'true');
+	document.body.appendChild(dot);
+	document.documentElement.classList.add('has-ge-cursor');
+
+	var HOT = 'a, button, [role="button"], input[type="submit"], label, summary, .lb';
+	var MAGNETIC = '.main-nav > ul > li > a, .site-title, .collection-card, .artwork-card, .ge-contact button, .back-link, .to-top, .artwork-nav a';
+	var x = -100, y = -100, cx = -100, cy = -100, size = 14, target = 14, shown = false;
+
+	function loop() {
+		cx += (x - cx) * 0.22;
+		cy += (y - cy) * 0.22;
+		size += (target - size) * 0.18;
+		dot.style.transform = 'translate3d(' + (cx - size / 2) + 'px,' + (cy - size / 2) + 'px,0)';
+		dot.style.width = dot.style.height = size + 'px';
+		requestAnimationFrame(loop);
+	}
+	requestAnimationFrame(loop);
+
+	document.addEventListener('mousemove', function (e) {
+		x = e.clientX; y = e.clientY;
+		if (!shown) { shown = true; cx = x; cy = y; dot.classList.add('on'); }
+	}, { passive: true });
+	document.addEventListener('mouseleave', function () { dot.classList.remove('on'); shown = false; });
+
+	document.addEventListener('mouseover', function (e) {
+		var t = e.target;
+		if (t.tagName === 'IFRAME') { dot.classList.remove('on'); shown = false; return; } // videos swallow mouse events
+		if (t.closest('input:not([type="submit"]), textarea')) { target = 4; return; }
+		var hot = t.closest(HOT);
+		target = hot ? (hot.closest('.artwork-card, .collection-card, .lb') ? 90 : 56) : 14;
+	});
+
+	// Magnetic wobble: elements lean toward the cursor, then spring back.
+	document.querySelectorAll(MAGNETIC).forEach(function (el) {
+		var strength = el.matches('.collection-card, .artwork-card') ? 0.06 : 0.3;
+		var max = el.matches('.collection-card, .artwork-card') ? 10 : 8;
+		el.classList.add('ge-magnetic');
+		el.addEventListener('mousemove', function (e) {
+			var r = el.getBoundingClientRect();
+			var dx = (e.clientX - (r.left + r.width / 2)) * strength;
+			var dy = (e.clientY - (r.top + r.height / 2)) * strength;
+			dx = Math.max(-max, Math.min(max, dx));
+			dy = Math.max(-max, Math.min(max, dy));
+			el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+		});
+		el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+	});
+})();
+
+/* Images fade in as they scroll into view. */
+(function () {
+	'use strict';
+	if (!('IntersectionObserver' in window)) return;
+	var els = document.querySelectorAll('.media-stack > *, .artworks-grid > *, .collections-grid > *, .post-card, .entry-content figure');
+	if (!els.length) return;
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (en) {
+			if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+		});
+	}, { rootMargin: '0px 0px -8% 0px' });
+	els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+})();

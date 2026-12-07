@@ -25,6 +25,41 @@ ENV = load_env()
 BASE = ENV["WP_URL"].rstrip("/")
 _AUTH = "Basic " + base64.b64encode(f"{ENV['WP_USER']}:{ENV['WP_APP_PASSWORD']}".encode()).decode()
 
+# During a DNS change this computer's resolver can still return the old host (for example the
+# registrar's parking page). WP_RESOLVE=<ip> in .env (or the environment) pins the site's
+# hostname to that address, like curl --resolve.
+_PIN = os.environ.get("WP_RESOLVE") or ENV.get("WP_RESOLVE")
+if _PIN:
+    import socket
+
+    _host = urllib.parse.urlparse(BASE).hostname
+    _orig_getaddrinfo = socket.getaddrinfo
+
+    def _pinned(host, *a, **k):
+        return _orig_getaddrinfo(_PIN if host == _host else host, *a, **k)
+
+    socket.getaddrinfo = _pinned
+
+_checked = False
+
+
+def preflight():
+    """Before sending the password anywhere, check (without it) that BASE is really WordPress."""
+    global _checked
+    if _checked:
+        return
+    req = urllib.request.Request(BASE + "/?rest_route=/", headers={"User-Agent": "gianteye-importer/1.0", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            info = json.loads(r.read().decode("utf-8", "replace"))
+        assert isinstance(info, dict) and "namespaces" in info
+    except Exception as e:
+        raise SystemExit(
+            f"{BASE} did not answer as WordPress ({e.__class__.__name__}). DNS may still point at the old "
+            "host from this computer. Set WP_RESOLVE=<server ip> and retry. No password was sent."
+        )
+    _checked = True
+
 
 class WPError(Exception):
     def __init__(self, status, body):
@@ -35,6 +70,7 @@ class WPError(Exception):
 
 def request(method, route, data=None, params=None, raw=None, headers=None, retries=3, timeout=120):
     """route like '/wp/v2/posts'. Uses ?rest_route= so it works without pretty permalinks."""
+    preflight()
     q = {"rest_route": route}
     if params:
         q.update(params)

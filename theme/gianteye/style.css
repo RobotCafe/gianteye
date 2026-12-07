@@ -2,7 +2,7 @@
 Theme Name: GIANT EYE
 Description: Portfolio theme for gianteye.ca. Black, minimal, image-first. Needs the GIANT EYE Core plugin for artworks and collections.
 Author: Nicolas de Cosson
-Version: 1.0.1
+Version: 1.1.1
 Requires at least: 6.4
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -204,4 +204,39 @@ p { margin: 0 0 1.1em; }
 	.artworks-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
 	.media-stack { gap: 32px; }
 	.site-footer { margin-top: 64px; }
+}
+
+/* Custom cursor ---------------------------------------------------------- */
+.ge-cursor {
+	position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+	width: 14px; height: 14px; border-radius: 50%;
+	background: #fff; mix-blend-mode: difference;
+	opacity: 0; transition: opacity .25s ease;
+	will-change: transform, width, height;
+}
+.ge-cursor.on { opacity: 1; }
+.has-ge-cursor, .has-ge-cursor a, .has-ge-cursor button, .has-ge-cursor label { cursor: none; }
+.has-ge-cursor input, .has-ge-cursor textarea { cursor: text; }
+.has-ge-cursor .lb-overlay, .has-ge-cursor .lb-overlay button { cursor: none; }
+.ge-magnetic { transition: transform .35s cubic-bezier(.2, .9, .3, 1.4); will-change: transform; }
+
+/* Reveal on scroll (only when JavaScript runs, so nothing is ever hidden without it) */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+	.js .reveal { opacity: 1; transform: none; transition: none; }
+	.ge-magnetic { transition: none; }
+}
+
+/* Tiles that both fade in and wobble: keep the wobble snappy */
+.js .reveal.ge-magnetic { transition: opacity .8s ease, transform .35s cubic-bezier(.2, .9, .3, 1.4); }
+
+/* About: photo beside the text on wide screens, as on the old site */
+@media (min-width: 1000px) {
+	.page-slug-about .page-layout .entry-content {
+		max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 48px; align-items: start;
+	}
+	.page-slug-about .entry-content > * { grid-column: 1; }
+	.page-slug-about .entry-content > figure { grid-column: 2; grid-row: 1 / span 30; margin: 0; position: sticky; top: 96px; }
+	.page-slug-about .entry-content > figure img { width: 100%; height: auto; }
 }

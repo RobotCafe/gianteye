@@ -1,0 +1,111 @@
+# Changelog
+
+A record of every step of the gianteye.ca move from Wix to WordPress (Hostinger): what was
+done, how, what went wrong and how it was fixed. Written so the process can be repeated, or
+turned into a skill. Newest entries at the bottom of each day. No passwords or tokens here.
+
+## 2026-12-06
+
+### 1. Inventory and export from Wix
+- Wix site: Free plan, portfolio + blog. No code or database export exists in Wix.
+- Used the Wix connector (read-only REST calls) instead of scraping where possible:
+  - Portfolio: `POST /portfolio/v1/projects/query`, then `GET /portfolio/v1/projectItems/{id}/items`.
+    Gallery order = item `sortOrder` ascending. Saved to `content/wix_portfolio.json` (40 projects).
+  - Blog: `GET /blog/v3/posts?fieldsets=RICH_CONTENT`; Ricos nodes flattened to simple blocks.
+    Saved to `content/wix_blog.json` (4 posts).
+  - Media: `GET /site-media/v1/files` per folder, for images, videos and PDFs.
+- The 32-hex Wix media ID is the join key between every file. Local file names are
+  `<first 8 hex>_<original name>` because original names repeat.
+- `download_images.py` + `manifest.txt` fetched 392 originals (~600 MB) to `images/` (not in git).
+- Lesson: connector results over ~100k characters are truncated. Return compact output, and
+  pad it so the tool saves it to a file, then process the file with Python.
+
+### 2. Crawl of the published site (`tools/crawl_wix.mjs`)
+- Playwright, 51 pages, text + ordered images + embeds + links into `content/site.json`,
+  plus full-page screenshots in `reference/screenshots/`.
+- Problem: every page timed out waiting for `networkidle` (Wix never goes idle).
+  Fix: wait for `load`, then a fixed 3 s, then scroll for lazy images. Concurrency 4, 2 tries.
+- Screenshots were 118 MB of PNG; converted to JPG at 2/3 size (~10 MB) before committing.
+
+### 3. Theme and plugin, built from scratch
+- `plugins/gianteye-core`: Artwork post type, Collection taxonomy, artwork fields (details,
+  videos, ordered gallery) in a native meta box, Wix-style URLs, 404 redirects for old paths,
+  contact form shortcode `[gianteye_contact]` (honeypot + 3 s minimum).
+  Content model lives in the plugin so it survives a theme change.
+- `theme/gianteye`: black, minimal, image-first; templates for home (hero video), collections,
+  artwork, pages, blog, 404; mobile menu and lightbox in `assets/site.js`.
+- URLs kept identical to Wix: `/portfolio-collections/<collection>/<slug>`, `/post/<slug>`.
+- Problem: `/post/hello-world/` gave 404. `update_option('permalink_structure')` does not
+  update the in-memory rewrite rules. Fix: `$wp_rewrite->set_permalink_structure()` then flush.
+
+### 4. Hosting
+- New WordPress site on a Hostinger temporary subdomain (never touching slowocean.ca on the
+  same account). Theme and plugin uploaded with `scripts/hostinger_upload.py`
+  (TUS upload URL from the Hostinger connector, which fixes the target domain).
+- Problem: plugin install refused in wp-admin on the temp site; uploading files directly worked.
+- Linting PHP locally: Docker was not running; used a portable PHP (`php -n -l`).
+
+### 5. Import (`scripts/import_site.py`, phases media / content / verify)
+- REST API with an application password from a gitignored `.env`.
+  Use `?rest_route=` URLs (work before pretty permalinks).
+- Each upload stores its Wix ID in `ge_wix_id`, so re-runs update instead of duplicating.
+- Problem: artwork meta was not saved. Post meta only shows in REST if the post type
+  supports `custom-fields`. Fixed and re-ran the content phase.
+- Problem: upload retries created 2 duplicate media items. Deleted after checking each had a
+  tagged twin and was unused; media uploads now have no retry.
+- Problem: shell-sourcing `.env` split the password at its spaces. Parse `.env` in Python only.
+- Verify: 40 artworks, 4 posts, 4 pages, 396 media, image/video counts match, no
+  `wixstatic.com` or temporary-domain URLs left. Wrote `redirects.csv` (old = new paths).
+
+### 6. Domain cutover
+- Domain stays registered at GoDaddy; owner switched its nameservers to Hostinger.
+- Hostinger switched `siteurl`/`home` to https://gianteye.ca by itself; content URLs rewritten.
+- SSL (lifetime, auto) active on the apex domain; HTTPS redirect on; CDN on.
+- Problem: the site came and went for a while. DNS propagation: resolvers update at
+  different times. 147.79.79.113 is Hostinger's parking page; the real server was 86.38.202.62.
+- Open: `www.gianteye.ca` HTTPS failed at first (through cdn.hstgr.net); recheck.
+- Wix site is kept alive for at least 2 weeks.
+
+### 7. Fixes after the first look
+- Purple band behind the header when logged in: the admin toolbar. Header now offsets by the
+  toolbar height (32 px, 46 px at ≤782 px, 0 at ≤600 px).
+
+### 8. Polish (theme 1.1.0)
+- Custom cursor: a white dot with `mix-blend-mode: difference` (shows as the negative of what
+  is under it). Follows the mouse with easing; grows to 56 px over links, 90 px over image
+  tiles, shrinks over text fields. Mouse only, and off when the visitor asks for reduced motion.
+- Magnetic wobble: menu items, buttons and tiles lean toward the cursor and spring back.
+- Images fade up as they scroll into view (only when JavaScript runs, via an early `js` class).
+- About page: photo beside the text on wide screens (`page-slug-<slug>` body class).
+- Problem: the fade-in transition overrode the wobble transition on tiles. Fix: one combined
+  `transition` rule for elements that have both.
+- Site icon: 512 px square crop of the iris image centred on the pupil
+  (`files/icon/gianteye-icon.png`), uploaded through REST and set with
+  `POST /wp/v2/settings {"site_icon": <media id>}`.
+- About page (1.1.1): text column plus a fixed 300 px photo column that stays in view
+  while scrolling. A first version gave the photo only ~176 px.
+- Deploy: changed theme files uploaded with `scripts/hostinger_upload.py`, then
+  `hosting_cache_clear` for gianteye.ca. Without the cache clear, the plain address kept
+  serving the old page (old CSS version, no icon) while `?nocache=` showed the new one.
+- Checked in a real browser (Playwright): no JS errors; cursor 56 px over links, 90 px over
+  tiles; nav links move a few px toward the cursor; tiles fade in.
+
+### 9. Stale DNS on the working computer, and a safety check
+- Problem: REST calls from this PC suddenly failed. This PC's resolver still returned
+  GoDaddy's parking address (3.33.130.190, a `/lander` redirect) after the nameservers had moved,
+  while Google, Cloudflare and Hostinger's own DNS gave Hostinger addresses. Flushing the
+  Windows DNS cache needs admin rights.
+- Risk found: that parking server has a valid certificate for the domain, so one REST call
+  sent the application password to GoDaddy's parking page before failing. Regenerate the
+  application password.
+- Fix in `scripts/wp.py`:
+  - `preflight()`: before the first authenticated call, an unauthenticated
+    `GET /?rest_route=/` must return WordPress JSON, or it stops and sends no password.
+  - `WP_RESOLVE=<ip>` pins the hostname to a known server address (like `curl --resolve`).
+    For Playwright, use `--host-resolver-rules=MAP gianteye.ca <ip>`.
+- Lesson for the skill: during any DNS change, check what *this* computer resolves before
+  sending credentials, and pin the address if it disagrees with the authoritative DNS.
+
+## How to keep this file
+Add an entry for every change made to the site, server, DNS or repo: what, why, and any
+problem with its fix. This file is the source for a future migration skill.
