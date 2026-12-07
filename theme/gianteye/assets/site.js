@@ -6,10 +6,17 @@
 	var header = document.querySelector('.site-header');
 	var toggle = document.querySelector('.nav-toggle');
 	if (header && toggle) {
-		toggle.addEventListener('click', function () {
-			var open = header.classList.toggle('open');
+		// stagger: each top-level link slides in a little after the one before
+		header.querySelectorAll('.main-nav > ul > li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+		var setOpen = function (open) {
+			header.classList.toggle('open', open);
+			document.documentElement.classList.toggle('ge-menu-open', open);
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-		});
+			toggle.textContent = open ? 'Close' : 'Menu';
+		};
+		toggle.addEventListener('click', function () { setOpen(!header.classList.contains('open')); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('open')) setOpen(false); });
+		window.addEventListener('resize', function () { if (window.innerWidth > 760 && header.classList.contains('open')) setOpen(false); });
 	}
 
 	// Lightbox: any link to an image inside [data-lightbox]
@@ -207,4 +214,47 @@
 	window.addEventListener('scroll', onScroll, { passive: true });
 	window.addEventListener('resize', onScroll);
 	update();
+})();
+
+/* Touch screens: a ripple where you tap, and the tile in the middle of the screen lights up
+   (the background light glides toward it). Settings: Appearance > Customize > GIANT EYE design. */
+(function () {
+	'use strict';
+	if (window.matchMedia('(hover: hover)').matches) return;
+	var GE = window.GE || {};
+	var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var root = document.documentElement;
+	root.classList.add('ge-touch');
+
+	if (GE.tapRipple !== false && !calm) {
+		document.addEventListener('pointerdown', function (e) {
+			if (e.pointerType !== 'touch') return;
+			var r = document.createElement('span');
+			r.className = 'ge-ripple';
+			r.style.left = e.clientX + 'px';
+			r.style.top = e.clientY + 'px';
+			document.body.appendChild(r);
+			setTimeout(function () { r.remove(); }, 700);
+		}, { passive: true });
+	}
+
+	if (GE.tileFocus !== false && 'IntersectionObserver' in window) {
+		var tiles = document.querySelectorAll('.collection-card, .artwork-card');
+		if (!tiles.length) return;
+		var current = null;
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (!en.isIntersecting) { en.target.classList.remove('in-focus'); return; }
+				if (current && current !== en.target) current.classList.remove('in-focus');
+				current = en.target;
+				current.classList.add('in-focus');
+				if (GE.mouseGlow !== false) {
+					var b = current.getBoundingClientRect();
+					root.style.setProperty('--mx', ((b.left + b.width / 2) / window.innerWidth * 100).toFixed(1) + '%');
+					root.style.setProperty('--my', '50%');
+				}
+			});
+		}, { rootMargin: '-42% 0px -42% 0px' }); // a band across the middle of the screen
+		tiles.forEach(function (t) { io.observe(t); });
+	}
 })();

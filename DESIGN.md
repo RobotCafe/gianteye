@@ -67,6 +67,15 @@ Loaded from Google Fonts; only the chosen ones are loaded.
 - Magnetic pull: menu items and buttons lean up to 8px, tiles up to 10px toward the cursor.
 - Fade-in: images rise 18px and fade in as they scroll into view.
 
+## Mobile and touch
+A phone has no cursor and no hover, so touch and scroll take their place:
+- **Menu:** full screen in the accent colour; large links slide in one after another.
+- **Tap ripple:** a negative circle blooms where you touch (setting: Tap ripple).
+- **Tiles light up:** the tile in the middle of the screen glows in the accent colour, and the
+  background light glides toward it (setting: Tiles light up as you scroll).
+- **Press:** tiles sink slightly when tapped.
+- Header gradient, scroll line, glow and fade-ins work the same as on desktop.
+
 ## Where things live
 | File | What |
 |---|---|

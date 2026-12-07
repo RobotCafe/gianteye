@@ -173,6 +173,26 @@ to change them.
 - Upload order: new `inc/design.php` before the `functions.php` that requires it, so the site
   never loads a missing file.
 
+### 14. Theme 1.4: mobile
+Requested by Nicolas: the cursor, wobble and glow effects don't show on a phone (no mouse, no hover).
+- Full-screen menu (≤760 px) in the accent colour with a glow; large heading-font links slide in
+  one after another (`--i` index set in JS, 60 ms apart); "Menu" becomes "Close"; page scroll
+  locked while open; Escape closes; closes when the window gets wider.
+  - Problem: the header's `backdrop-filter` makes it the containing block for fixed children,
+    so the panel is `position: absolute; top: 100%; height: 100dvh` instead of `fixed`.
+  - Problem: a 97 % opaque panel let the hero image show through with a visible edge; now opaque.
+- Tap ripple: on touch, a negative (`mix-blend-mode: difference`) circle blooms from the tap and fades (0.65 s).
+- Tiles light up: an IntersectionObserver with a band across the middle of the screen
+  (`rootMargin: -42% 0px -42% 0px`) marks one tile `.in-focus`: accent glow around it, image
+  slightly brighter and larger; the background light glides toward it (`@property --mx/--my`
+  registered so the variables can transition).
+- Tiles sink a little (`scale(.97)`) when pressed.
+- New Customizer switches under Mobile: "Tap ripple", "Tiles light up as you scroll"
+  (added to the settings list only; panel, guide and script picked them up automatically).
+- `tools/check_mobile.mjs [ip]`: iPhone 13 emulation; checks the menu, the tile focus and the ripple.
+- Testing note: synthetic taps on a tile follow the link. Fire a `pointerdown` from script to
+  test the ripple without navigating. The Digital Performances collection's slug is `digital-art`.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.

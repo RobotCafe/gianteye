@@ -2,7 +2,7 @@
 Theme Name: GIANT EYE
 Description: Portfolio theme for gianteye.ca. Black, minimal, image-first. Needs the GIANT EYE Core plugin for artworks and collections.
 Author: Nicolas de Cosson
-Version: 1.3.0
+Version: 1.4.1
 Requires at least: 6.4
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -291,3 +291,55 @@ body::after {
 	body::before { animation: none; }
 	.site-header .bar { transition: none; }
 }
+
+/* Mobile and touch ---------------------------------------------------------
+   No hover and no cursor on a phone, so the effects come from touch and scroll instead. */
+
+/* Full-screen menu in the accent colour; links slide in one after another. */
+@media (max-width: 760px) {
+	.main-nav {
+		display: block; visibility: hidden; opacity: 0;
+		position: absolute; left: 0; right: 0; top: 100%; height: 100dvh; overflow-y: auto;
+		padding: 28px 28px 120px; border: 0;
+		background:
+			radial-gradient(70% 45% at 20% 90%, hsl(var(--violet) 80% 55% / calc(.18 * var(--glow))), transparent 70%),
+			linear-gradient(165deg, hsl(var(--h) var(--sat) calc(var(--lit) - 12%)), rgb(4, 3, 10) 62%);
+		transition: opacity .3s ease, visibility 0s linear .3s;
+	}
+	.site-header.open .main-nav { visibility: visible; opacity: 1; transition: opacity .3s ease; }
+	.main-nav > ul { gap: 6px; }
+	.main-nav > ul > li { opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s cubic-bezier(.2, .9, .3, 1.2); }
+	.site-header.open .main-nav > ul > li { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 60ms + 80ms); }
+	.main-nav > ul > li > a { font-family: var(--head); font-size: 32px; font-weight: 500; letter-spacing: -.01em; padding: 6px 0; text-shadow: none; }
+	.main-nav .sub-menu { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 2px 0 12px 2px; }
+	.main-nav .sub-menu a { font-size: 16px; color: rgba(255, 255, 255, .78); padding: 5px 0; }
+	.main-nav .current-menu-item > a, .main-nav .current-menu-ancestor > a { border-bottom: 0; color: hsl(var(--violet) 90% 82%); }
+	.ge-menu-open, .ge-menu-open body { overflow: hidden; }
+	.nav-toggle { font-size: 15px; letter-spacing: .04em; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+	.main-nav, .main-nav > ul > li { transition: none !important; transform: none; }
+}
+
+/* Tap ripple: a negative circle blooms where you touch. */
+.ge-ripple {
+	position: fixed; z-index: 9999; pointer-events: none; width: 24px; height: 24px; margin: -12px 0 0 -12px;
+	border-radius: 50%; background: #fff; mix-blend-mode: difference;
+	animation: ge-ripple .65s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes ge-ripple { from { transform: scale(.2); opacity: .9; } to { transform: scale(7); opacity: 0; } }
+
+/* Touch screens: the tile in the middle of the screen lights up; tiles sink a little when pressed. */
+@media (hover: none) {
+	.collection-card, .artwork-card { transition: transform .2s ease, box-shadow .6s ease; }
+	.collection-card img, .artwork-card img { transition: transform .8s ease, filter .8s ease; }
+	.collection-card.in-focus, .artwork-card.in-focus {
+		box-shadow: 0 0 0 1px hsl(var(--violet) 90% 75% / .25), 0 10px 44px hsl(var(--violet) 85% 60% / calc(.32 * var(--glow)));
+	}
+	.collection-card.in-focus img, .artwork-card.in-focus img { transform: scale(1.04); filter: brightness(1.08) saturate(1.1); }
+	.collection-card:active, .artwork-card:active { transform: scale(.97); }
+	/* the background light glides to the tile in focus */
+	html.ge-touch { transition: --mx 1.4s ease, --my 1.4s ease; }
+}
+@property --mx { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
+@property --my { syntax: '<length-percentage>'; inherits: true; initial-value: -40%; }

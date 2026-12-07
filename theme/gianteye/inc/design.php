@@ -38,6 +38,8 @@ function gianteye_design_settings() {
 		'ge_cursor_size'  => array( 'Cursor size', 'range', 14, array( 6, 30, 1, 'px' ), 'Motion', 'Grows 4x over links and about 6x over image tiles.' ),
 		'ge_wobble'       => array( 'Cursor wobble', 'range', 100, array( 0, 200, 10, '%' ), 'Motion', 'How much the dot stretches as it moves and bounces when it stops.' ),
 		'ge_magnet'       => array( 'Magnetic pull', 'range', 100, array( 0, 200, 10, '%' ), 'Motion', 'How far menu items and tiles lean toward the cursor.' ),
+		'ge_tap_ripple'   => array( 'Tap ripple', 'toggle', 1, null, 'Mobile', 'Touch screens: a negative circle blooms where you tap, the phone version of the cursor.' ),
+		'ge_tile_focus'   => array( 'Tiles light up as you scroll', 'toggle', 1, null, 'Mobile', 'Touch screens: the tile in the middle of the screen glows in the accent colour and the background light glides toward it, since a phone has no hover.' ),
 		'ge_head_font'    => array( 'Heading font', 'font', 'Space Grotesk', null, 'Type', 'Headings, the GIANT EYE logo and tile titles. Sans serif for readability.' ),
 		'ge_body_font'    => array( 'Body font', 'font', 'Space Grotesk', null, 'Type', 'Running text, menu and captions.' ),
 	);
@@ -130,6 +132,8 @@ add_action( 'wp_head', function () {
 		'wobble'     => (int) gianteye_design( 'ge_wobble' ) / 100,
 		'magnet'     => (int) gianteye_design( 'ge_magnet' ) / 100,
 		'mouseGlow'  => (bool) gianteye_design( 'ge_mouse_glow' ),
+		'tapRipple'  => (bool) gianteye_design( 'ge_tap_ripple' ),
+		'tileFocus'  => (bool) gianteye_design( 'ge_tile_focus' ),
 	);
 	// Values are numbers, sanitized colours and font names from a fixed list; strip <> anyway.
 	echo '<style id="gianteye-design">:root{' . str_replace( array( '<', '>' ), '', $css ) . "}</style>\n";
