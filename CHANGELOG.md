@@ -212,6 +212,19 @@ Requested by Nicolas: the cursor, wobble and glow effects don't show on a phone 
   enough to cancel it.
 - Dropped: GoDaddy API (Nicolas: not needed).
 
+### 16. "Pages revert to GoDaddy whenever we make changes"
+- Sampled the home router's DNS every 10 s for a minute: it returned GoDaddy's parking
+  addresses (3.33.130.190, 15.197.148.33) every time, while reporting Hostinger's nameservers.
+  GoDaddy's ns49/ns50.domaincontrol.com still serve the old zone.
+- So the redirect is constant on this network; changes to the site don't cause it. A page that
+  "works" is coming from the browser's cache or a connection it already had open. After a change
+  the browser fetches fresh, does a new DNS lookup, gets GoDaddy's address, and lands on `/lander`.
+  Theme uploads and cache clears only touch Hostinger, which this router never asks.
+- Fix still pending, on Nicolas's side: remove the old zone and forwarding at GoDaddy (or ask
+  GoDaddy support to), and/or set this computer's DNS to 1.1.1.1 / 1.0.0.1.
+- Lesson for the skill: when a site "comes and goes", sample the local resolver repeatedly
+  before blaming the site; a browser cache can make a broken DNS look intermittent.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.
