@@ -146,6 +146,33 @@ Requested by Nicolas after seeing 1.1.
 - Note: many artwork images have black backgrounds, so on dark tiles the rounded corner and
   tile edge barely show, and against the glow a faint square can show around round images.
 
+### 13. Theme 1.3: design settings, Design guide, DESIGN.md; glow 10 % brighter
+Requested by Nicolas: one place listing colours, fonts and design choices, and an easy way
+to change them.
+- `theme/gianteye/inc/design.php`: one list of settings (`gianteye_design_settings()`: key,
+  label, type, default, range, group, reason) drives four things:
+  1. Customizer panel "GIANT EYE design" (live preview, Publish to apply): accent colour,
+     colour drift, background, second glow colour, glow brightness, glow motion, mouse glow,
+     corner roundness, cursor on/off, cursor size, wobble, magnetic pull, heading and body font.
+  2. CSS variables printed in `<head>` at priority 20 (after the stylesheet, so they win).
+     The accent hex becomes hue/saturation/lightness; lightness is clamped to 22-58 % so the
+     menu stays readable whatever colour is picked.
+  3. `window.GE` settings for `site.js` (cursor, size, wobble, magnet, mouse glow).
+  4. Appearance > Design guide: header and type preview, swatches, every setting with
+     current value, default and reason, the design principles, and a button to the panel.
+- Fonts: only the chosen ones load from Google Fonts. Choices: Space Grotesk, Inter, DM Sans,
+  Manrope, IBM Plex Sans, Archivo, Playfair Display.
+- Glow brightness default 110 % (all glow alphas multiplied by `--glow`).
+- `DESIGN.md` in the repo: same reference for developers and for a future skill.
+- Gotchas: printing the variables before the stylesheet let the stylesheet's `:root` defaults
+  win (moved to priority 20); `esc_html()` inside `<style>` would turn font-name quotes into
+  `&quot;` (strip `<` and `>` instead; values come from fixed lists).
+- Tested: colour conversion and head output offline with PHP stubs; Design guide rendered
+  offline and screenshotted; live site has the variables, no JS errors. The wp-admin screens
+  themselves need Nicolas's login to check.
+- Upload order: new `inc/design.php` before the `functions.php` that requires it, so the site
+  never loads a missing file.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.

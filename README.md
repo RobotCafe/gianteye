@@ -8,6 +8,8 @@ plugin, the import scripts and the exported Wix content. It does not hold the or
 
 | Path | What it is |
 |---|---|
+| `DESIGN.md` | Colours, fonts, effects and why; where to change them. |
+| `CHANGELOG.md` | Every step of the migration, problems and fixes. |
 | `theme/gianteye/` | The WordPress theme: black, minimal, image-first. Rebuilt from scratch to match the Wix look. |
 | `plugins/gianteye-core/` | The plugin: Artwork post type, Collections, artwork fields (details, videos, gallery), Wix-style URLs, contact form `[gianteye_contact]`. Kept out of the theme so content survives a redesign. |
 | `scripts/import_site.py` | Imports everything into WordPress through the REST API. Safe to re-run. |
@@ -40,6 +42,7 @@ Log in at `https://gianteye.ca/wp-admin`.
 - **New artwork:** Artworks > Add New Artwork. Title, description, pick a Collection, set a Cover image. In the box below the editor add detail rows (for example "Date / 2024"), video links (one per line) and gallery images (drag to reorder).
 - **New blog post:** Posts > Add New.
 - **Collection order:** each artwork's "Order" field (Page Attributes) sets its place on the collection page; lower numbers first.
+- **Design (colours, glow, cursor, fonts, corners):** Appearance > Customize > GIANT EYE design. Appearance > Design guide shows everything at a glance. Details in `DESIGN.md`.
 - **Contact form:** put `[gianteye_contact]` on any page. Messages go to the site's admin email.
 
 ## Rebuilding or re-importing

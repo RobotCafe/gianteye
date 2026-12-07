@@ -5,6 +5,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/inc/design.php';
+
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
@@ -22,7 +24,7 @@ $GLOBALS['content_width'] = 820;
 
 add_action( 'wp_enqueue_scripts', function () {
 	$v = wp_get_theme()->get( 'Version' );
-	wp_enqueue_style( 'gianteye-fonts', 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap', array(), null );
+	wp_enqueue_style( 'gianteye-fonts', gianteye_fonts_url(), array(), null );
 	wp_enqueue_style( 'gianteye', get_stylesheet_uri(), array( 'gianteye-fonts' ), $v );
 	wp_enqueue_script( 'gianteye', get_template_directory_uri() . '/assets/site.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 } );
