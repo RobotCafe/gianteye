@@ -248,6 +248,32 @@ Requested by Nicolas: the cursor, wobble and glow effects don't show on a phone 
 - Proposed change (waiting for Nicolas's yes, gianteye.ca only): leftover zone NS -> Hostinger's
   nameservers; `@` A -> two current Hostinger addresses as a stopgap; `www` -> gianteye.ca.
 
+### 18. GoDaddy leftover zone fixed for gianteye.ca; other domains checked
+Approved by Nicolas ("delete the landing page ... for any of the pages"). Changed gianteye.ca only,
+with `scripts/godaddy_fix_gianteye.py` (`PUT /v1/domains/{domain}/records/{type}/{name}`):
+- `@` A: "Parked" (the `/lander` page) -> 147.79.72.178, 88.223.87.19 (Hostinger CDN; both checked
+  to serve the site over HTTPS before the change).
+- `www` CNAME: pointing.wixdns.net (old Wix) -> www.gianteye.ca.cdn.hstgr.net (same as Hostinger's zone).
+- `@` NS -> Hostinger's: GoDaddy returned 200 but kept its own ns49/ns50. GoDaddy does not let
+  you change the NS records inside a zone it hosts.
+- Result: GoDaddy's servers now answer with Hostinger addresses; the home router went straight
+  to Hostinger and https://gianteye.ca opened from this PC with no pinning.
+- Watch: the two addresses in GoDaddy's leftover zone are fixed copies of Hostinger CDN
+  addresses, which rotate. Recheck in a few weeks (`nslookup gianteye.ca ns49.domaincontrol.com`,
+  then curl those IPs with `--resolve`). The lasting fix is for GoDaddy support to delete the
+  leftover zone for gianteye.ca.
+- Other domains (read-only, nothing changed):
+  - slowocean.ca: nameservers at Hostinger, no GoDaddy zone, resolves correctly everywhere. Nothing to do.
+  - robotcafe.ca: DNS live at GoDaddy; forwards (301) to robotcafe.mystrikingly.com. Working; no lander.
+  - ndecosson.ca: DNS live at GoDaddy, Microsoft 365 email (MX, autodiscover, SPF), www -> Tumblr.
+    Do not change without care: it carries email.
+  - starlightstriders.ca: parked (`@` A = "Parked", the lander). Needs a destination from Nicolas.
+- Backups of all zones read: `content/dns/`.
+- Lesson for the skill: after moving nameservers away from GoDaddy, the old zone stays and keeps
+  serving its parking record to resolvers that cached GoDaddy as authoritative. Either have the
+  zone deleted, or make its records match the new host. Check the other domains on the account
+  first: some (email, forwards) rely on GoDaddy DNS on purpose.
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.

@@ -1,0 +1,4 @@
+{
+ "code": "UNKNOWN_DOMAIN",
+ "message": "The given domain is not registered, or does not have a zone file"
+}

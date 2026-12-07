@@ -1,0 +1,169 @@
+[
+ {
+  "data": "15.197.225.128",
+  "name": "@",
+  "ttl": 3600,
+  "type": "A"
+ },
+ {
+  "data": "3.33.251.168",
+  "name": "@",
+  "ttl": 3600,
+  "type": "A"
+ },
+ {
+  "data": "66.6.44.4",
+  "name": "tumblr",
+  "ttl": 3600,
+  "type": "A"
+ },
+ {
+  "data": "ns67.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "ns68.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "autodiscover.outlook.com",
+  "name": "autodiscover",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "calendar.secureserver.net",
+  "name": "calendar",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "email.secureserver.net",
+  "name": "email",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "fax.secureserver.net",
+  "name": "fax",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "files.secureserver.net",
+  "name": "files",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "@",
+  "name": "ftp",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "imap.secureserver.net",
+  "name": "imap",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "webdir.online.lync.com",
+  "name": "lyncdiscover",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "pop.secureserver.net",
+  "name": "mail",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "mobilemail-v01.prod.mesa1.secureserver.net",
+  "name": "mobilemail",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "clientconfig.microsoftonline-p.net",
+  "name": "msoid",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "pop.secureserver.net",
+  "name": "pop",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "sipdir.online.lync.com",
+  "name": "sip",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "smtp.secureserver.net",
+  "name": "smtp",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "domains.tumblr.com",
+  "name": "www",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "_domainconnect.gd.domaincontrol.com",
+  "name": "_domainconnect",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "ndecosson-ca.mail.protection.outlook.com",
+  "name": "@",
+  "priority": 0,
+  "ttl": 3600,
+  "type": "MX"
+ },
+ {
+  "data": "NETORG11519043.onmicrosoft.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "TXT"
+ },
+ {
+  "data": "v=spf1 include:secureserver.net -all",
+  "name": "@",
+  "ttl": 3600,
+  "type": "TXT"
+ },
+ {
+  "data": "sipdir.online.lync.com",
+  "name": "@",
+  "port": 443,
+  "priority": 100,
+  "protocol": "_tls",
+  "service": "_sip",
+  "ttl": 3600,
+  "type": "SRV",
+  "weight": 1
+ },
+ {
+  "data": "sipfed.online.lync.com",
+  "name": "@",
+  "port": 5061,
+  "priority": 100,
+  "protocol": "_tcp",
+  "service": "_sipfederationtls",
+  "ttl": 3600,
+  "type": "SRV",
+  "weight": 1
+ }
+]

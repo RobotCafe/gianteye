@@ -1,0 +1,38 @@
+[
+ {
+  "data": "147.79.72.178",
+  "name": "@",
+  "ttl": 600,
+  "type": "A"
+ },
+ {
+  "data": "88.223.87.19",
+  "name": "@",
+  "ttl": 600,
+  "type": "A"
+ },
+ {
+  "data": "ns49.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "ns50.domaincontrol.com",
+  "name": "@",
+  "ttl": 3600,
+  "type": "NS"
+ },
+ {
+  "data": "www.gianteye.ca.cdn.hstgr.net",
+  "name": "www",
+  "ttl": 3600,
+  "type": "CNAME"
+ },
+ {
+  "data": "_domainconnect.gd.domaincontrol.com",
+  "name": "_domainconnect",
+  "ttl": 3600,
+  "type": "CNAME"
+ }
+]
