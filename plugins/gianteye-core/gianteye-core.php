@@ -2,14 +2,14 @@
 /**
  * Plugin Name: GIANT EYE Core
  * Description: Artwork post type, Collections, artwork fields (details, videos, gallery), Wix-compatible URLs and a small contact form. Kept separate from the theme so content survives a theme change.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Nicolas de Cosson
  * License: GPL-2.0-or-later
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const GIANTEYE_CORE_VERSION = '1.0.0';
+const GIANTEYE_CORE_VERSION = '1.0.1';
 
 /* -------------------------------------------------------------------------
  * Post type and taxonomy
@@ -152,8 +152,11 @@ add_action( 'pre_get_posts', function ( $q ) {
  * One-time setup: blog posts at /post/<slug>/ like Wix, then flush rules.
  * ---------------------------------------------------------------------- */
 function gianteye_core_activate() {
+	global $wp_rewrite;
 	if ( ! get_option( 'gianteye_core_setup_done' ) ) {
-		update_option( 'permalink_structure', '/post/%postname%/' );
+		// set_permalink_structure() updates the option AND the in-memory rules,
+		// so the flush below builds rules for the new structure.
+		$wp_rewrite->set_permalink_structure( '/post/%postname%/' );
 		update_option( 'gianteye_core_setup_done', 1 );
 	}
 	flush_rewrite_rules();
