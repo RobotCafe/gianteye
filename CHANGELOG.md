@@ -332,6 +332,13 @@ Nicolas: ndecosson.ca should forward to gianteye.ca; no Microsoft email, no Tumb
 - The same Hostinger username/order id was removed from `gianteye-handoff/HANDOFF.md` here (it
   stays in older git history; it is an account name, not a password).
 
+### 22. Skill updated and packaged
+- `skill/wix-to-wordpress-migration/SKILL.md`: the account skill plus everything learned here
+  (changelog habit, design-settings theme, phone effects, GoDaddy DNS cutover, anti-spoofing,
+  dated lessons). The local synced copy had dropped the earlier lessons entry: syncing overwrites
+  local edits, so the skill must be re-uploaded to the account to keep changes.
+- Zipped for upload: `skill/wix-to-wordpress-migration.zip` (also in Downloads).
+
 ## Open items (gianteye.ca)
 - Regenerate the WordPress application password (old one went over HTTP and to GoDaddy's parking page).
 - Test the admin flow: add and delete a test post and a test artwork.
@@ -340,6 +347,7 @@ Nicolas: ndecosson.ca should forward to gianteye.ca; no Microsoft email, no Tumb
 - ndecosson.ca: forward done. Ask GoDaddy support to remove the Office 365 DNS template (see 21).
 - starlightstriders.ca: parked; needs a destination and a yes for `spf -all` + DMARC reject.
 - Delete the GoDaddy token `gianteye_dns` once the DNS work (incl. robotcafe.ca) is done.
+- Upload the skill zip to claude.ai (Customize > Skills) so it replaces the old version.
 - Keep Wix until at least 2026-12-21; cancel only on Nicolas's say-so.
 - Optional: turn on Hostinger server cache; Glow brightness is at 300 % (Nicolas's choice).
 
