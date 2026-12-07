@@ -479,6 +479,8 @@ def phase_verify():
         raw = json.dumps(item)
         if "wixstatic.com" in raw or "wixsite.com" in raw or "usrfiles.com" in raw or "filesusr.com" in raw:
             problems.append("Wix URL left in " + item.get("slug", "?"))
+        if "hostingersite.com" in raw:
+            problems.append("temporary hostingersite.com URL left in " + item.get("slug", "?"))
     media = wp.get_all("/wp/v2/media", context="edit", _fields="id,meta")
     with_id = sum(1 for m in media if (m.get("meta") or {}).get("ge_wix_id"))
     log("media items:", len(media), " with Wix ID:", with_id, " expected:", len(manifest()) + len(EXTRA_FILES))
