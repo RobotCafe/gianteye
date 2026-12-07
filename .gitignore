@@ -8,3 +8,4 @@ crawl_log.txt
 *.zip
 content/wp_media_map.json
 __pycache__/
+import_*_log.txt

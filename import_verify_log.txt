@@ -1,5 +1,0 @@
-artworks in WordPress: 40 expected: 40
-posts: 4  pages: 4
-media items: 398  with Wix ID: 396  expected: 396
-wrote redirects.csv with 50 rows
-verify: all good
