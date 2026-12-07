@@ -35,7 +35,7 @@ Proceed with WordPress unless Nicolas says otherwise.
 | Thing | Detail |
 |---|---|
 | Wix site | "GIANT EYE", site ID `318f8dbf-fd1e-4b34-a06f-b6190d3bfeee`. Live at `https://gianteye.ca`, which resolves to `https://ndecosson.wixsite.com/gianteye`. Registrar of gianteye.ca is UNKNOWN. Ask Nicolas. |
-| Hostinger | Premium Web Hosting (`hostinger_premium_v3`), username `u604953571`, order `1008918199`. Renews at $131.88 USD a year. 3 sites, 1 CPU core, 2 GB RAM, 20 GB disk. Existing sites: slowocean.ca (WordPress, DO NOT TOUCH). |
+| Hostinger | Premium Web Hosting (`hostinger_premium_v3`) (username and order id in `.env`, not in git). Renews at $131.88 USD a year. 3 sites, 1 CPU core, 2 GB RAM, 20 GB disk. Existing sites: slowocean.ca (WordPress, DO NOT TOUCH). |
 | GitHub | org/user `RobotCafe`. Repo `gianteye` to be created. Use `gh` CLI or git on Nicolas's machine. An earlier cloud session could not create repos or push (403); do not assume that limit applies to you. |
 | Connectors that may exist in Claude chat | Wix connector (can list Media Manager files), Hostinger connector (list sites, deploy from Git, WordPress installs), WordPress connector. They may not be available in Claude Code. If missing, use the files in this package, Playwright, `gh`, WP-CLI over SSH, and the WordPress REST API. |
 | Python | miniconda3 is installed on Nicolas's machine. |

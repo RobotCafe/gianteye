@@ -307,13 +307,38 @@ Nicolas: ndecosson.ca should forward to gianteye.ca; no Microsoft email, no Tumb
 - Added a dated Lessons entry to the `wix-to-wordpress-migration` skill. That copy is a local
   synced file, not saved to the account. The same lessons are in the RobotCafe hand-off.
 
+### 21. Anti-spoofing review; ndecosson.ca forward done; Robot Café repo published
+- ndecosson.ca: Nicolas changed the GoDaddy forward. Checked: http, https and www all answer
+  301 to https://gianteye.ca/.
+- Microsoft 365 leftovers on ndecosson.ca: Nicolas has no email product in GoDaddy, yet the records
+  stay locked. Delete through the v3 API is refused with `IMMUTABLE_RECORD ... part of [o365]`: an
+  old Office 365 DNS *template* is attached to the zone, with no product behind it. Only GoDaddy
+  support can detach it ("remove the Office 365 DNS template from ndecosson.ca"). Harmless meanwhile:
+  `v=spf1 -all` + DMARC `p=reject` mean no one can send mail as ndecosson.ca.
+- Anti-spoofing (SPF/DMARC) by domain:
+  | Domain | Records | Done |
+  |---|---|---|
+  | ndecosson.ca | `v=spf1 -all`, DMARC `p=reject` (entry 19) | yes |
+  | gianteye.ca | Hostinger defaults: SPF include Hostinger `~all`, 3 DKIM CNAMEs, DMARC `p=none`, Hostinger MX | left as is: the contact form sends mail; tighten only after a delivery test |
+  | slowocean.ca | Titan email: SPF include Titan `~all`, DMARC `p=none` | off-limits, not touched |
+  | robotcafe.ca | no email records yet | at cutover add Hostinger SPF + DMARC `p=none` (in RobotCafe/HANDOFF.md) |
+  | starlightstriders.ca | parked, nothing | proposed `v=spf1 -all` + DMARC reject; waiting for Nicolas's yes |
+  Lesson: strict `-all`/`reject` only on domains that never send mail; for a domain with a web
+  form, start with the host's include and `p=none`.
+- Robot Café: quote requests to a Gmail address chosen by Nicolas (stored only in RobotCafe `.env`);
+  design direction "slightly unique" (fun, branding on physical objects, one-off engraving); repo
+  https://github.com/RobotCafe/robotcafe (public), first commit pushed after scrubbing the
+  Hostinger username/order id and personal email from the hand-off.
+- The same Hostinger username/order id was removed from `gianteye-handoff/HANDOFF.md` here (it
+  stays in older git history; it is an account name, not a password).
+
 ## Open items (gianteye.ca)
 - Regenerate the WordPress application password (old one went over HTTP and to GoDaddy's parking page).
 - Test the admin flow: add and delete a test post and a test artwork.
 - Recheck in a few weeks that the two Hostinger addresses in GoDaddy's leftover gianteye.ca zone
   still serve the site; or have GoDaddy support delete that zone.
-- ndecosson.ca: forward target and Microsoft 365 product (see 19).
-- starlightstriders.ca: parked; needs a destination.
+- ndecosson.ca: forward done. Ask GoDaddy support to remove the Office 365 DNS template (see 21).
+- starlightstriders.ca: parked; needs a destination and a yes for `spf -all` + DMARC reject.
 - Delete the GoDaddy token `gianteye_dns` once the DNS work (incl. robotcafe.ca) is done.
 - Keep Wix until at least 2026-12-21; cancel only on Nicolas's say-so.
 - Optional: turn on Hostinger server cache; Glow brightness is at 300 % (Nicolas's choice).
