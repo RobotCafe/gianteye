@@ -226,6 +226,20 @@
 	var root = document.documentElement;
 	root.classList.add('ge-touch');
 
+	// Press: the tile sinks as soon as a finger lands on it, and springs back when it lifts.
+	var pressed = null, y0 = 0;
+	var release = function () { if (pressed) { pressed.classList.remove('is-pressed'); pressed = null; } };
+	document.addEventListener('pointerdown', function (e) {
+		var t = e.target.closest && e.target.closest('.collection-card, .artwork-card');
+		if (t) { pressed = t; y0 = window.scrollY; t.classList.add('is-pressed'); }
+	}, { passive: true });
+	['pointerup', 'pointercancel'].forEach(function (ev) {
+		window.addEventListener(ev, function () { setTimeout(release, 120); }, { passive: true });
+	});
+	// a finger that starts scrolling is not a press (small layout shifts are ignored)
+	window.addEventListener('scroll', function () { if (pressed && Math.abs(window.scrollY - y0) > 8) release(); }, { passive: true });
+	window.addEventListener('pageshow', release); // coming back with the Back button
+
 	if (GE.tapRipple !== false && !calm) {
 		document.addEventListener('pointerdown', function (e) {
 			if (e.pointerType !== 'touch') return;

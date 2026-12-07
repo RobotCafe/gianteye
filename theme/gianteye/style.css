@@ -2,7 +2,7 @@
 Theme Name: GIANT EYE
 Description: Portfolio theme for gianteye.ca. Black, minimal, image-first. Needs the GIANT EYE Core plugin for artworks and collections.
 Author: Nicolas de Cosson
-Version: 1.4.1
+Version: 1.5.2
 Requires at least: 6.4
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -235,7 +235,7 @@ p { margin: 0 0 1.1em; }
 .ge-cursor {
 	position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
 	width: 14px; height: 14px; border-radius: 50%;
-	background: #fff; mix-blend-mode: difference;
+	background: #fff; mix-blend-mode: difference; /* fallback: older browsers */
 	opacity: 0; transition: opacity .25s ease;
 	will-change: transform, width, height;
 }
@@ -303,7 +303,8 @@ body::after {
 		padding: 28px 28px 120px; border: 0;
 		background:
 			radial-gradient(70% 45% at 20% 90%, hsl(var(--violet) 80% 55% / calc(.18 * var(--glow))), transparent 70%),
-			linear-gradient(165deg, hsl(var(--h) var(--sat) calc(var(--lit) - 12%)), rgb(4, 3, 10) 62%);
+			linear-gradient(165deg, hsl(var(--h) var(--sat) calc(var(--lit) - 12%) / .74), rgb(4 3 10 / .84) 62%);
+		-webkit-backdrop-filter: blur(36px) saturate(1.3); backdrop-filter: blur(36px) saturate(1.3);
 		transition: opacity .3s ease, visibility 0s linear .3s;
 	}
 	.site-header.open .main-nav { visibility: visible; opacity: 1; transition: opacity .3s ease; }
@@ -315,6 +316,7 @@ body::after {
 	.main-nav .sub-menu a { font-size: 16px; color: rgba(255, 255, 255, .78); padding: 5px 0; }
 	.main-nav .current-menu-item > a, .main-nav .current-menu-ancestor > a { border-bottom: 0; color: hsl(var(--violet) 90% 82%); }
 	.ge-menu-open, .ge-menu-open body { overflow: hidden; }
+	.site-header.open { -webkit-backdrop-filter: none; backdrop-filter: none; background: hsl(var(--h) var(--sat) calc(var(--lit) - 8%) / .9); }
 	.nav-toggle { font-size: 15px; letter-spacing: .04em; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
@@ -331,15 +333,25 @@ body::after {
 
 /* Touch screens: the tile in the middle of the screen lights up; tiles sink a little when pressed. */
 @media (hover: none) {
-	.collection-card, .artwork-card { transition: transform .2s ease, box-shadow .6s ease; }
+	.js .collection-card, .js .artwork-card { transition: opacity .8s ease, transform .8s ease, scale .16s ease, box-shadow .6s ease; }
 	.collection-card img, .artwork-card img { transition: transform .8s ease, filter .8s ease; }
 	.collection-card.in-focus, .artwork-card.in-focus {
-		box-shadow: 0 0 0 1px hsl(var(--violet) 90% 75% / .25), 0 10px 44px hsl(var(--violet) 85% 60% / calc(.32 * var(--glow)));
+		box-shadow: 0 0 0 1px hsl(var(--violet) 90% 75% / .22), 0 10px 44px hsl(var(--violet) 85% 60% / calc(.29 * var(--glow)));
 	}
 	.collection-card.in-focus img, .artwork-card.in-focus img { transform: scale(1.04); filter: brightness(1.08) saturate(1.1); }
-	.collection-card:active, .artwork-card:active { transform: scale(.97); }
+	.collection-card.is-pressed, .artwork-card.is-pressed { scale: .95; }
 	/* the background light glides to the tile in focus */
 	html.ge-touch { transition: --mx 1.4s ease, --my 1.4s ease; }
 }
 @property --mx { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
 @property --my { syntax: '<length-percentage>'; inherits: true; initial-value: -40%; }
+
+/* Cursor as a lens: a true negative of what is behind it, with a little more contrast and colour
+   so it reads clearly over dark photographs (a plain blend there only gives a milky wash). */
+@supports ((backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))) {
+	.ge-cursor {
+		background: transparent; mix-blend-mode: normal;
+		-webkit-backdrop-filter: invert(1) contrast(1.35) saturate(1.4);
+		backdrop-filter: invert(1) contrast(1.35) saturate(1.4);
+	}
+}

@@ -60,7 +60,8 @@ Loaded from Google Fonts; only the chosen ones are loaded.
 - `body::after`: a 5% accent glow that trails the mouse very slowly ("Glow follows the mouse").
 
 ## Cursor and motion
-- Cursor: a white dot with `mix-blend-mode: difference` (shows the negative of what is under it).
+- Cursor: a lens that shows a crisp negative of what is under it (`backdrop-filter: invert(1)` with a
+  little extra contrast and colour; `mix-blend-mode: difference` in older browsers).
   14px; 4x over links; 6.4x over image tiles; shrinks over text fields; hidden over videos.
 - Wobble: spring physics on size and on a stretch along the direction of travel (at most about
   1.3x at 100%).
@@ -69,11 +70,12 @@ Loaded from Google Fonts; only the chosen ones are loaded.
 
 ## Mobile and touch
 A phone has no cursor and no hover, so touch and scroll take their place:
-- **Menu:** full screen in the accent colour; large links slide in one after another.
+- **Menu:** full screen in the accent colour, about 25% transparent over a strong blur; large links
+  slide in one after another.
 - **Tap ripple:** a negative circle blooms where you touch (setting: Tap ripple).
 - **Tiles light up:** the tile in the middle of the screen glows in the accent colour, and the
   background light glides toward it (setting: Tiles light up as you scroll).
-- **Press:** tiles sink slightly when tapped.
+- **Press:** tiles sink to 95% while a finger is on them and spring back when it lifts.
 - Header gradient, scroll line, glow and fade-ins work the same as on desktop.
 
 ## Where things live

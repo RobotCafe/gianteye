@@ -193,6 +193,25 @@ Requested by Nicolas: the cursor, wobble and glow effects don't show on a phone 
 - Testing note: synthetic taps on a tile follow the link. Fire a `pointerdown` from script to
   test the ripple without navigating. The Digital Performances collection's slug is `digital-art`.
 
+### 15. Theme 1.5: feedback round on 1.4
+- Menu: now about 25 % transparent with a 36 px blur (the page glows through). The header drops
+  its own blur while the menu is open, because a parent with `backdrop-filter` stops a child's
+  `backdrop-filter` from seeing the page behind. Lower blur values left a hard line at the
+  bottom edge of the hero image.
+- Cursor "invert not really working": on a near-black site, `mix-blend-mode: difference` of a
+  dark photo is a milky pale wash, so it reads as a white blob. Now
+  `backdrop-filter: invert(1) contrast(1.35) saturate(1.4)` on a transparent dot: a crisp
+  negative. The blend mode stays as the fallback (`@supports`).
+- Tile light-up on phones 10 % softer. Found that Nicolas had set Glow brightness to 300 % in
+  the Customizer, which also triples the tile glow and the menu glow; left his setting alone.
+- Press feedback was not working. Cause: `.js .reveal.is-in { transform: none }` has a stronger
+  selector than `.card:active { transform }`. Fix: use the separate `scale` property
+  (`.is-pressed { scale: .95 }`), set by JS on `pointerdown` (iOS applies `:active` unreliably).
+  The press is released on pointerup or cancel, or when the page actually scrolls more than 8 px.
+  Layout shifts from images loading fire scroll events too, so any scroll at all is not
+  enough to cancel it.
+- Dropped: GoDaddy API (Nicolas: not needed).
+
 ## How to keep this file
 Add an entry for every change made to the site, server, DNS or repo: what, why, and any
 problem with its fix. This file is the source for a future migration skill.
