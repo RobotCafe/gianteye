@@ -1,0 +1,8 @@
+images/
+files/
+.env
+node_modules/
+download_log.txt
+crawl_log.txt
+*.part
+*.zip
