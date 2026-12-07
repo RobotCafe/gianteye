@@ -296,6 +296,17 @@ Nicolas: ndecosson.ca should forward to gianteye.ca; no Microsoft email, no Tumb
   365 product on ndecosson.ca (check whether it is billed); after that the locked records can be
   deleted.
 
+### 20. Robot Café hand-off; skill lessons
+- Wrote `C:\Users\DenmanNic\Projects\RobotCafe\HANDOFF.md` (start here), a `CHANGELOG.md` there,
+  and copied the reusable scripts (wp.py, hostinger_upload.py, godaddy.py) plus gianteye patterns
+  (`reference/from-gianteye/`). The desktop agent's plan in `robotcafe-handoff/` stays as is.
+- Found: a robotcafe.ca WordPress site already exists on Hostinger (third and last slot), reachable
+  before cutover at 86.38.202.62; robotcafe.ca DNS is at GoDaddy, forwarding to Strikingly, no email.
+- Recommended cutover for robotcafe.ca: keep DNS at GoDaddy and change only the A record (avoids
+  the leftover-zone problem gianteye hit).
+- Added a dated Lessons entry to the `wix-to-wordpress-migration` skill. That copy is a local
+  synced file, not saved to the account. The same lessons are in the RobotCafe hand-off.
+
 ## Open items (gianteye.ca)
 - Regenerate the WordPress application password (old one went over HTTP and to GoDaddy's parking page).
 - Test the admin flow: add and delete a test post and a test artwork.
